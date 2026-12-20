@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api, getSession, logout, setSession, Session } from '@/lib/api';
+import { markAndroidAppFromUrl } from '@/lib/android';
 
 export type Branding = {
   appName: string;
@@ -50,6 +51,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [branding, setBranding] = useState<Branding>(DEFAULT_BRANDING);
 
   useEffect(() => {
+    markAndroidAppFromUrl();
     setSess(getSession());
     setReady(true);
     const saved = localStorage.getItem('dentalcare.theme');

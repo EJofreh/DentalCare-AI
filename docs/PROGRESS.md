@@ -1,6 +1,6 @@
 # پیشرفت پروژه — DentalCare AI
 
-آخرین به‌روزرسانی: ۱۴۰۵/۰۹/۲۸ (2026-12-19)
+آخرین به‌روزرسانی: ۱۴۰۵/۰۹/۲۹ (2026-12-20)
 
 ## فاز ۰ — معماری و مستندات ✅ کامل
 
@@ -94,9 +94,19 @@ npm run start  (apps/web)                    # ✅ :3000
 - **تست انجام‌شده:** بیلد کامل ایمیج‌های `api` و `web` روی `node:22-alpine`، اجرای استک کامل با `docker-compose.prod.yml`، مهاجرت خودکار Prisma هنگام شروع API، اجرای موفق seed در کانتینر، و تست HTTP از طریق Nginx (صفحهٔ وب، فایل‌های استاتیک، `/api/health`، ورود با `admin@dentalcare.ir`، دریافت بیماران، برندینگ و `/api/docs`).
 - فایل نصبی آمادهٔ آپلود روی هاست: `DentalCare-AI-Deploy.zip` (خارج از مخزن Git، ساخته‌شده با `git archive`).
 
+## اپلیکیشن اندروید (APK) — نسخه ۱.۰
+
+- **اپلیکیشن:** `apps/mobile` با Capacitor 7.6.11 (`@capacitor/core`, `@capacitor/android`, `@capacitor/cli`)، appId `ir.dentalcare.app`، نام «DentalCare AI»، minSdk 23 (اندروید ۶+) و targetSdk 35.
+- **صفحهٔ راه‌انداز داخلی (`www/index.html`):** فارسی/RTL با فونت Vazirmatn؛ در اولین اجرا آدرس سرور را می‌گیرد (نرمال‌سازی خودکار `http://`، اعتبارسنجی، بررسی دسترسی به `/api/health` با timeout هشت‌ثانیه‌ای) و در `localStorage` ذخیره می‌کند؛ سپس سایت را با `?android=1` باز می‌کند. در اجراهای بعدی اگر سرور در دسترس نباشد، فرم با پیام خطا نمایش داده می‌شود. حالت `?change=1` برای تغییر سرور (با دکمهٔ انصراف و بازگشت به سرور قبلی).
+- **تغییر سرور از داخل سایت:** `apps/web/src/lib/android.ts` پرچم `?android=1` را ذخیره می‌کند؛ در صفحهٔ ورود دکمهٔ «تغییر آدرس سرور برنامه» و در منوی کناری «تغییر سرور برنامه» (فقط در APK) نمایش داده می‌شود که به `http://localhost/index.html?change=1` (صفحهٔ محلی Capacitor) می‌رود.
+- **تنظیمات بومی:** `server.androidScheme=http`، `cleartext=true`، `allowNavigation=["*"]`، `usesCleartextTraffic=true` تا هاست‌های HTTP و HTTPS هر دو داخل WebView باز شوند؛ `supportsRtl=true`؛ آیکون adaptive و اسپلش‌های اختصاصی دندان روی زمینهٔ سبزآبی برند (تولید با `sharp` در `scripts/generate-assets.mjs`).
+- **بیلد:** روی همین سیستم با JDK 17 (`jbr-17.0.14`) و Android SDK انجام شد. چون کتابخانهٔ Capacitor 7.6.x با Java 21 کامپایل می‌شود، `scripts/patch-java17.mjs` (در `postinstall` و قبل از Gradle) فایل‌های Gradle را به `VERSION_17` تغییر می‌دهد. اسکریپت `scripts/build-android.ps1` کل فرایند (sync، patch، Gradle، کپی خروجی) را انجام می‌دهد.
+- **خروجی و بررسی:** `DentalCare-AI.apk` (۴٫۶۹ مگابایت، ۴٫۴۸ MiB) در ریشهٔ پوشهٔ کاری؛ `aapt2 dump badging` → `ir.dentalcare.app`، versionName `1.0`، minSdk 23، targetSdk 35، permission `INTERNET`؛ `apksigner verify` → امضای v1+v2 معتبر (کلید debug)؛ `zipalign -c` → موفق؛ assets شامل صفحهٔ راه‌انداز، فونت‌ها و `capacitor.config.json` است.
+- **تست عملکردی صفحهٔ راه‌انداز در مرورگر (با پروکسی محلی مشابه Nginx production):** رندر RTL/فونت، خطای آدرس نامعتبر، اتصال موفق با `127.0.0.1:3080` (نرمال‌سازی به `http://`، ذخیره، هدایت به `/login?android=1` و نمایش دکمهٔ تغییر سرور)، ورود با `admin@dentalcare.ir` و دکمهٔ «تغییر سرور برنامه» در منوی کناری (هدایت به `http://localhost/index.html?change=1`)، حالت تغییر سرور با مقدار پیش‌پر و دکمهٔ انصراف (بازگشت به داشبورد)، و خطای سرور در دسترس نرسیدن پس از timeout بدون تغییر سرور ذخیره‌شده. (شبیه‌ساز/دستگاه اندروید روی این سیستم موجود نبود؛ نصب روی دستگاه واقعی تست نشده است.)
+
 ## باقی‌مانده (فازهای بعدی)
 
 1. آپلود فایل واقعی اسناد به MinIO (الان ثبت متادیتا است)
 2. پیامک واقعی (gateway در `appointments/remind` فعلاً mock است و پیام را برمی‌گرداند) و اتصال درگاه پرداخت واقعی
 3. تست خودکار (e2e) + پوشش واحد
-4. فاز موبایل (React Native / Expo) طبق PDF
+4. تست APK روی دستگاه/شبیه‌ساز اندروید واقعی و امضای release برای انتشار در Google Play؛ در آینده نسخهٔ بومی React Native / Expo طبق PDF

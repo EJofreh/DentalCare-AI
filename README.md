@@ -10,6 +10,7 @@
 | صف/کش | Redis + BullMQ (آماده برای اتصال) |
 | ذخیره‌سازی تصاویر | S3 Compatible Storage (آداپتور MinIO/S3) |
 | هوش مصنوعی | AI Gateway مستقل از ارائه‌دهنده (OpenRouter + Fallback محلی) |
+| موبایل | Capacitor 7 (Android WebView wrapper) با صفحهٔ راه‌اندازی سرور |
 | استقرار | Docker + docker-compose |
 
 ## ساختار
@@ -18,7 +19,8 @@
 dentalcare-ai/
 ├─ apps/
 │  ├─ api/                  # NestJS API + Prisma + seed
-│  └─ web/                  # Next.js RTL dashboard
+│  ├─ web/                  # Next.js RTL dashboard
+│  └─ mobile/               # اپلیکیشن اندروید (Capacitor 7) + صفحهٔ اتصال به سرور
 ├─ docs/                    # معماری، ERD، API، ماتریس نقش‌ها، دیزاین‌سیستم، نقشه راه، پیشرفت
 ├─ docker-compose.yml       # postgres + redis + minio + api + web
 ├─ .env.example
@@ -67,6 +69,17 @@ bash deploy.sh                    # بیلد، مهاجرت خودکار، seed 
 ```
 
 راهنمای گام‌به‌گام (HTTPS، بکاپ، به‌روزرسانی و عیب‌یابی) در [`DEPLOY.md`](DEPLOY.md) آمده است.
+
+## اپلیکیشن اندروید (APK)
+
+فایل نصبی آماده: **`DentalCare-AI.apk`** (در ریشهٔ پوشهٔ کاری، خارج از مخزن Git؛ ۴٫۵ مگابایت، اندروید ۶ به بالا، `ir.dentalcare.app`).
+این اپ یک پوستهٔ Capacitor 7 است که رابط کامل وب را از سرور خودتان بارگذاری می‌کند؛ بنابراین نیاز به استقرار API/وب روی هاست دارد (بخش قبل و `DEPLOY.md`):
+
+1. APK را روی گوشی اندروید نصب کنید (اجازهٔ «نصب از منابع ناشناس» لازم است).
+2. در اولین اجرا، آدرس سرور را وارد کنید؛ مثلاً `https://clinic.example.com` یا `http://1.2.3.4` (بدون `/` انتهایی). اپ دسترسی به `/api/health` را بررسی و سپس سامانه را باز می‌کند.
+3. برای عوض کردن سرور بدون نصب مجدد: در صفحهٔ ورود دکمهٔ «تغییر آدرس سرور برنامه» یا در منوی کناری «تغییر سرور برنامه».
+
+جزئیات فنی، آیکون/اسپلش و دستور ساخت مجدد در [`apps/mobile/README.md`](apps/mobile/README.md) آمده است.
 
 ## پارامترهای محیطی مهم
 

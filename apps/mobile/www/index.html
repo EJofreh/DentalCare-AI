@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>DentalCare AI</title>
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2-variations');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('fonts/vazirmatn-latin-ext-wght-normal.woff2') format('woff2-variations');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('fonts/vazirmatn-latin-wght-normal.woff2') format('woff2-variations');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-soft: #ccfbf1;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --ok: #059669;
+      --ok-soft: #d1fae5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #ccfbf1 0%, var(--bg) 55%);
+      color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 28px 22px 22px;
+      box-shadow: 0 18px 50px -18px rgba(15, 118, 110, 0.35), 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(13, 148, 136, 0.12);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #14b8a6, var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px -8px rgba(13, 148, 136, 0.7);
+      margin-bottom: 8px;
+    }
+
+    .logo svg { width: 46px; height: 46px; }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .lead {
+      margin: 0 0 16px;
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input[type="url"] {
+      width: 100%;
+      height: 50px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      direction: ltr;
+      text-align: left;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+
+    input[type="url"]:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14);
+    }
+
+    .hint {
+      margin: 8px 2px 0;
+      font-size: 11.5px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .08s, opacity .15s, background .15s;
+    }
+
+    button:active { transform: scale(0.985); }
+
+    button:disabled { opacity: 0.65; cursor: default; }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #14b8a6, var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 10px 22px -10px rgba(13, 148, 136, 0.8);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px solid #e2e8f0;
+      height: 44px;
+      font-size: 13.5px;
+    }
+
+    .status {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .status.show { display: block; }
+
+    .status.info { background: #eff6ff; color: #1d4ed8; }
+    .status.error { background: var(--danger-soft); color: var(--danger); }
+    .status.success { background: var(--ok-soft); color: var(--ok); }
+
+    .connecting {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 0 6px;
+    }
+
+    .connecting.show { display: flex; }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 4px solid var(--primary-soft);
+      border-top-color: var(--primary);
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 14px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .connecting .server {
+      direction: ltr;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 7px 12px;
+      border-radius: 10px;
+      margin-top: 6px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 9c-6 0-9 3-14 3-7 0-11 5-11 13 0 8 4 13 6 21 2 7 3 11 6 11 4 0 4-9 6-15 1-4 3-6 7-6s6 2 7 6c2 6 2 15 6 15 3 0 4-4 6-11 2-8 6-13 6-21 0-8-4-13-11-13-5 0-8-3-14-3z" fill="#ffffff"/>
+          <path d="M24 22c3-2 7-2 10-1" stroke="#99f6e4" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+        </svg>
+      </div>
+      <h1>DentalCare AI</h1>
+      <p>سامانه جامع مدیریت کلینیک دندان‌پزشکی</p>
+    </div>
+
+    <!-- Connecting view (startup with a saved server) -->
+    <section id="connectingView" class="connecting" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>در حال اتصال به سرور…</h2>
+      <p class="lead" style="margin-bottom:0">لطفاً چند لحظه صبر کنید.</p>
+      <div class="server" id="connectingServer"></div>
+    </section>
+
+    <!-- Setup form -->
+    <section id="setupView" class="hidden">
+      <h2 id="setupTitle">اتصال به سرور کلینیک</h2>
+      <p class="lead" id="setupLead">
+        آدرس سروری که سامانه روی آن نصب شده است را وارد کنید. این همان آدرسی است که سایت را با آن در مرورگر باز می‌کنید.
+      </p>
+
+      <form id="serverForm" novalidate>
+        <label for="serverInput">آدرس سرور (دامنه یا IP هاست)</label>
+        <input
+          id="serverInput"
+          name="server"
+          type="url"
+          inputmode="url"
+          dir="ltr"
+          lang="en"
+          autocomplete="url"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          placeholder="https://clinic.example.com"
+          required
+        />
+        <p class="hint">نمونه: <span dir="ltr">https://clinic.example.com</span> یا <span dir="ltr">http://1.2.3.4</span> — بدون <span dir="ltr">/</span> انتهایی</p>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="connectBtn">اتصال و ورود</button>
+          <button type="button" class="btn-ghost hidden" id="cancelBtn">انصراف و بازگشت به سرور قبلی</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="status" class="status" role="alert"></div>
+
+    <div class="footer">نسخهٔ اندروید ۱.۰ · DentalCare AI</div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'dentalcare.serverUrl';
+      var TIMEOUT_MS = 8000;
+
+      var form = document.getElementById('serverForm');
+      var input = document.getElementById('serverInput');
+      var connectBtn = document.getElementById('connectBtn');
+      var cancelBtn = document.getElementById('cancelBtn');
+      var setupView = document.getElementById('setupView');
+      var connectingView = document.getElementById('connectingView');
+      var connectingServer = document.getElementById('connectingServer');
+      var statusEl = document.getElementById('status');
+      var setupTitle = document.getElementById('setupTitle');
+      var setupLead = document.getElementById('setupLead');
+
+      var saved = '';
+      try { saved = localStorage.getItem(STORAGE_KEY) || ''; } catch (e) { saved = ''; }
+      var changeMode = new URLSearchParams(window.location.search).get('change') === '1';
+
+      function setStatus(message, kind) {
+        statusEl.textContent = message || '';
+        statusEl.className = 'status' + (message ? ' show ' + kind : '');
+      }
+
+      function normalizeServer(raw) {
+        var value = (raw || '').trim();
+        if (!value) return '';
+        if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = 'http://' + value;
+        try {
+          var url = new URL(value);
+          if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
+          if (!url.hostname) return '';
+          return url.origin;
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function isReachable(base) {
+        return new Promise(function (resolve) {
+          var settled = false;
+          var controller = new AbortController();
+          var timer = setTimeout(function () {
+            if (settled) return;
+            settled = true;
+            try { controller.abort(); } catch (e) {}
+            resolve(false);
+          }, TIMEOUT_MS);
+
+          fetch(base + '/api/health?t=' + Date.now(), {
+            method: 'GET',
+            mode: 'no-cors',
+            cache: 'no-store',
+            signal: controller.signal
+          }).then(function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            resolve(true);
+          }).catch(function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            resolve(false);
+          });
+        });
+      }
+
+      function showConnecting(base) {
+        setupView.classList.add('hidden');
+        connectingView.classList.add('show');
+        connectingServer.textContent = base;
+        setStatus('', 'info');
+      }
+
+      function showForm() {
+        connectingView.classList.remove('show');
+        setupView.classList.remove('hidden');
+        if (changeMode) {
+          setupTitle.textContent = 'تغییر آدرس سرور';
+          setupLead.textContent = 'آدرس سرور جدید را وارد کنید. پس از تأیید، سامانه از سرور جدید باز می‌شود.';
+          cancelBtn.classList.toggle('hidden', !saved);
+        } else {
+          setupTitle.textContent = 'اتصال به سرور کلینیک';
+          setupLead.textContent = 'آدرس سروری که سامانه روی آن نصب شده است را وارد کنید. این همان آدرسی است که سایت را با آن در مرورگر باز می‌کنید.';
+        }
+      }
+
+      function setBusy(busy) {
+        connectBtn.disabled = busy;
+        input.disabled = busy;
+        connectBtn.textContent = busy ? 'در حال بررسی اتصال…' : 'اتصال و ورود';
+      }
+
+      function connect(base, persist) {
+        setBusy(true);
+        setStatus('در حال بررسی اتصال به سرور…', 'info');
+        isReachable(base).then(function (ok) {
+          if (!ok) {
+            setBusy(false);
+            setStatus('اتصال به سرور برقرار نشد. آدرس را بررسی کنید و دوباره تلاش کنید.', 'error');
+            return;
+          }
+          if (persist) {
+            try { localStorage.setItem(STORAGE_KEY, base); } catch (e) {}
+          }
+          setStatus('اتصال برقرار شد؛ در حال ورود به سامانه…', 'success');
+          window.location.replace(base + '/?android=1');
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var base = normalizeServer(input.value);
+        if (!base) {
+          setStatus('آدرس واردشده معتبر نیست. نمونهٔ صحیح: https://clinic.example.com', 'error');
+          input.focus();
+          return;
+        }
+        input.value = base;
+        connect(base, true);
+      });
+
+      input.addEventListener('input', function () {
+        if (statusEl.classList.contains('error')) setStatus('', 'info');
+      });
+
+      cancelBtn.addEventListener('click', function () {
+        if (saved) {
+          showConnecting(saved);
+          isReachable(saved).then(function (ok) {
+            if (ok) window.location.replace(saved + '/?android=1');
+            else {
+              showForm();
+              setStatus('سرور قبلی هنوز در دسترس نیست.', 'error');
+            }
+          });
+        }
+      });
+
+      // Startup
+      if (saved && !changeMode) {
+        showConnecting(saved);
+        isReachable(saved).then(function (ok) {
+          if (ok) {
+            window.location.replace(saved + '/?android=1');
+          } else {
+            showForm();
+            input.value = saved;
+            setStatus('سرور ذخیره‌شده در دسترس نیست. اتصال اینترنت یا سرور را بررسی کنید یا آدرس دیگری وارد کنید.', 'error');
+          }
+        });
+      } else {
+        showForm();
+        if (saved) input.value = saved;
+        if (changeMode) {
+          // In change mode, let the user edit immediately.
+          setTimeout(function () { input.focus(); input.select(); }, 150);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

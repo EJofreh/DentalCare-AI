@@ -7,6 +7,7 @@ import { useAuth } from '@/components/Providers';
 import { Spinner } from '@/components/ui';
 import { Icon, IconName } from '@/components/icons';
 import { ROLE_LABELS, initials } from '@/lib/format';
+import { isAndroidApp, openAndroidServerSettings } from '@/lib/android';
 
 type NavItem = { href: string; label: string; icon: IconName; roles?: string[] };
 
@@ -28,6 +29,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [androidApp, setAndroidApp] = useState(false);
+
+  useEffect(() => {
+    setAndroidApp(isAndroidApp());
+  }, []);
 
   useEffect(() => {
     if (ready && !session) router.replace('/login');
@@ -101,6 +107,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </div>
+        {androidApp && (
+          <button
+            onClick={openAndroidServerSettings}
+            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-bold transition"
+            style={{ color: 'var(--muted)' }}
+          >
+            <Icon name="gear" size={17} />
+            تغییر سرور برنامه
+          </button>
+        )}
         <button onClick={logout} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-bold text-red-500 transition hover:bg-red-500/10">
           <Icon name="logout" size={17} />
           خروج

@@ -1,0 +1,14 @@
+{
+  "appId": "ir.dentalcare.app",
+  "appName": "DentalCare AI",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true,
+    "allowNavigation": ["*"]
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

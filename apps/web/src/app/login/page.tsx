@@ -6,6 +6,7 @@ import { api } from '@/lib/api';
 import { useAuth, pushToast } from '@/components/Providers';
 import { Field } from '@/components/ui';
 import { Icon } from '@/components/icons';
+import { isAndroidApp, markAndroidAppFromUrl, openAndroidServerSettings } from '@/lib/android';
 
 const DEMO_ACCOUNTS = [
   { email: 'admin@dentalcare.ir', label: 'مدیر سازمان' },
@@ -25,6 +26,12 @@ export default function LoginPage() {
   const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [androidApp, setAndroidApp] = useState(false);
+
+  useEffect(() => {
+    markAndroidAppFromUrl();
+    setAndroidApp(isAndroidApp());
+  }, []);
 
   useEffect(() => {
     if (ready && session) router.replace('/dashboard');
@@ -167,6 +174,17 @@ export default function LoginPage() {
             </div>
           )}
         </div>
+
+        {androidApp && (
+          <button
+            type="button"
+            onClick={openAndroidServerSettings}
+            className="mt-3 w-full rounded-xl border px-3 py-2.5 text-xs font-bold transition"
+            style={{ borderColor: 'var(--border)', color: 'var(--muted)' }}
+          >
+            تغییر آدرس سرور برنامه
+          </button>
+        )}
 
         <p className="mt-4 flex items-center justify-center gap-1 text-center text-[11px]" style={{ color: 'var(--muted)' }}>
           <Icon name="check" size={13} /> داده‌های شما با نقش‌بندی دقیق و ثبت فعالیت (Audit) محافظت می‌شود

@@ -11,3 +11,6 @@ dist/
 coverage/
 apps/api/prisma/dev.db*
 apps/api/uploads/
+apps/mobile/build/
+apps/mobile/build-apk.log
+*.apk

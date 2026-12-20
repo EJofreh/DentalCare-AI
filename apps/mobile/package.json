@@ -1,0 +1,21 @@
+{
+  "name": "dentalcare-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DentalCare AI — Android wrapper (Capacitor) with first-run server setup",
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "assets": "node scripts/generate-assets.mjs",
+    "postinstall": "node scripts/patch-java17.mjs",
+    "patch-java": "node scripts/patch-java17.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "sharp": "^0.35.6"
+  }
+}

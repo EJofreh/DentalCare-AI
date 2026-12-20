@@ -1,0 +1,17 @@
+// Local HTTP Maven mirror (run dental-clinic/mirror.exe 8099 first) used when
+// direct TLS downloads from dl.google.com / repo1.maven.org are throttled.
+def addMirrors = { repos ->
+    repos.maven {
+        url = uri('http://127.0.0.1:8099/google')
+        allowInsecureProtocol = true
+    }
+    repos.maven {
+        url = uri('http://127.0.0.1:8099/central')
+        allowInsecureProtocol = true
+    }
+}
+
+gradle.beforeProject { project ->
+    addMirrors(project.buildscript.repositories)
+    addMirrors(project.repositories)
+}
