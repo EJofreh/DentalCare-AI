@@ -57,6 +57,17 @@ npm install
 npm run dev               # http://localhost:3000
 ```
 
+## استقرار روی هاست (Production)
+
+برای آپلود روی سرور واقعی از بستهٔ `DentalCare-AI-Deploy.zip` و استک `docker-compose.prod.yml` استفاده کنید:
+
+```bash
+cp .env.production.example .env   # مقادیر CHANGE_ME را جایگزین کنید
+bash deploy.sh                    # بیلد، مهاجرت خودکار، seed اختیاری و Nginx روی پورت 80
+```
+
+راهنمای گام‌به‌گام (HTTPS، بکاپ، به‌روزرسانی و عیب‌یابی) در [`DEPLOY.md`](DEPLOY.md) آمده است.
+
 ## پارامترهای محیطی مهم
 
 | متغیر | توضیح |

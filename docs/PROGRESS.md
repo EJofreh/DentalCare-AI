@@ -87,11 +87,16 @@ npm run start  (apps/web)                    # ✅ :3000
 - **اصلاح نمای موبایل پروندهٔ بیمار (`/patients/[id]`):** تب‌ها در موبایل در دو ردیف wrap می‌شوند (همهٔ ۶ بخش بدون اسکرول افقی دیده می‌شود)، هدر بیمار فشرده و دکمهٔ «نوبت جدید» تمام‌عرض، نوار پرینت کوتاه‌شده، کارت نوبت‌ها بازطراحی‌شده (تاریخ/وضعیت در یک ردیف، پزشک و انتخاب وضعیت زیر آن)، فرم ثبت سند عمودی، جدول‌های طرح درمان و مالی با اسکرول افقی داخلی، و تب‌ها در چاپ مخفی می‌شوند.
 - **اصلاح تکرار disclaimer** در پاسخ‌های AI محلی و **فوکوس خودکار جست‌وجوی بیمار** از کادر جست‌وجوی سایدبار.
 
+## استقرار Production (آپلود روی هاست)
+
+- **بستهٔ استقرار:** `docker-compose.prod.yml` (postgres, redis, minio, api, web, nginx) + `deploy/nginx.conf` + `deploy/nginx-https.conf.example` + `docker-compose.https.yml` + `deploy.sh` + `.env.production.example` + راهنمای فارسی `DEPLOY.md`؛ وب با `NEXT_PUBLIC_API_URL=/api` بیلد می‌شود و Nginx مسیر `/api/` را به سرویس API پروکسی می‌کند (هم‌مبدأ، بدون نیاز به CORS جدا). فقط Nginx روی پورت 80/443 منتشر می‌شود و دیتابیس/Redis/MinIO/API/Web داخلی می‌مانند.
+- **اصلاح Dockerfileها:** `.dockerignore` برای هر دو اپ (جلوگیری از کپی `node_modules` ویندوزی و فایل‌های محرمانه)، نصب `openssl` در ایمیج API برای موتور Prisma، `HOSTNAME=0.0.0.0` در وب، ساخت پوشهٔ `apps/web/public` و کپی `tsconfig.json` در ایمیج API تا `ts-node` برای seed درست کار کند.
+- **تست انجام‌شده:** بیلد کامل ایمیج‌های `api` و `web` روی `node:22-alpine`، اجرای استک کامل با `docker-compose.prod.yml`، مهاجرت خودکار Prisma هنگام شروع API، اجرای موفق seed در کانتینر، و تست HTTP از طریق Nginx (صفحهٔ وب، فایل‌های استاتیک، `/api/health`، ورود با `admin@dentalcare.ir`، دریافت بیماران، برندینگ و `/api/docs`).
+- فایل نصبی آمادهٔ آپلود روی هاست: `DentalCare-AI-Deploy.zip` (خارج از مخزن Git، ساخته‌شده با `git archive`).
+
 ## باقی‌مانده (فازهای بعدی)
 
 1. آپلود فایل واقعی اسناد به MinIO (الان ثبت متادیتا است)
-2. پیامک واقعی (gateway در `appointments/remind` فعلاً mock است و پیام را برمی‌گرداند)
-3. بیلد Docker نهایی `api` + `web` (نیاز به pull شدن `node:22-alpine` از میرور)
-4. تست خودکار (e2e) + پوشش واحد
-5. فاز موبایل (React Native / Expo) طبق PDF
-6. گزارش PDF/چاپ فاکتور
+2. پیامک واقعی (gateway در `appointments/remind` فعلاً mock است و پیام را برمی‌گرداند) و اتصال درگاه پرداخت واقعی
+3. تست خودکار (e2e) + پوشش واحد
+4. فاز موبایل (React Native / Expo) طبق PDF
