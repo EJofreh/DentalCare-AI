@@ -198,6 +198,55 @@
       font-size: 13.5px;
     }
 
+    .demo-box {
+      margin-top: 16px;
+      padding: 13px 13px 12px;
+      border: 1.5px dashed #fcd34d;
+      background: #fffbeb;
+      border-radius: 15px;
+    }
+
+    .demo-box .demo-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .demo-box .demo-title .tag {
+      background: #f59e0b;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 2px 7px;
+    }
+
+    .demo-box .hint {
+      margin: 0 0 10px;
+      color: #a16207;
+    }
+
+    .btn-demo {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid #f59e0b;
+      background: #fff;
+      color: #b45309;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .15s, transform .08s;
+    }
+
+    .btn-demo:hover { background: #fef3c7; }
+    .btn-demo:active { transform: scale(0.985); }
+
     .status {
       display: none;
       margin-top: 14px;
@@ -310,6 +359,12 @@
           <button type="button" class="btn-ghost hidden" id="cancelBtn">انصراف و بازگشت به سرور قبلی</button>
         </div>
       </form>
+
+      <div class="demo-box">
+        <div class="demo-title"><span class="tag">دمو</span> بدون سرور هم می‌توانید تست کنید</div>
+        <p class="hint">یک نمایش آفلاین از داشبورد، بیماران، نوبت‌ها و نمودار دندان با داده‌های نمونه.</p>
+        <button type="button" class="btn-demo" id="demoBtn">مشاهدهٔ حالت دمو (داده‌های نمونه)</button>
+      </div>
     </section>
 
     <div id="status" class="status" role="alert"></div>
@@ -334,6 +389,7 @@
       var statusEl = document.getElementById('status');
       var setupTitle = document.getElementById('setupTitle');
       var setupLead = document.getElementById('setupLead');
+      var demoBtn = document.getElementById('demoBtn');
 
       var saved = '';
       try { saved = localStorage.getItem(STORAGE_KEY) || ''; } catch (e) { saved = ''; }
@@ -445,6 +501,10 @@
 
       input.addEventListener('input', function () {
         if (statusEl.classList.contains('error')) setStatus('', 'info');
+      });
+
+      demoBtn.addEventListener('click', function () {
+        window.location.href = 'demo.html';
       });
 
       cancelBtn.addEventListener('click', function () {

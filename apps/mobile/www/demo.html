@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>DentalCare AI — حالت نمایشی (دمو)</title>
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2-variations');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('fonts/vazirmatn-latin-ext-wght-normal.woff2') format('woff2-variations');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('fonts/vazirmatn-latin-wght-normal.woff2') format('woff2-variations');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-soft: #ccfbf1;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --ok: #059669;
+      --ok-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --blue: #0284c7;
+      --blue-soft: #e0f2fe;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -18px rgba(15, 118, 110, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [hidden] { display: none !important; }
+    button, input, select { font-family: inherit; }
+
+    .demo-ribbon {
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 12px calc(7px + env(safe-area-inset-top));
+      letter-spacing: 0.1px;
+    }
+
+    .shell { max-width: 1020px; margin: 0 auto; padding: 0 14px 32px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 2px 12px;
+    }
+    .logo {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: linear-gradient(145deg, #14b8a6, var(--primary-dark));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 18px -8px rgba(13, 148, 136, 0.8);
+      flex: 0 0 auto;
+    }
+    .logo svg { width: 27px; height: 27px; }
+    .brand { min-width: 0; }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 900; letter-spacing: -0.01em; }
+    .brand p { margin: 1px 0 0; font-size: 11px; color: var(--muted); }
+    .topbar .spacer { flex: 1; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; cursor: pointer; border-radius: 12px;
+      font-weight: 800; font-size: 12.5px; padding: 10px 14px;
+      transition: transform .08s, background .15s, opacity .15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(145deg, #14b8a6, var(--primary-dark)); color: #fff; box-shadow: 0 8px 18px -10px rgba(13, 148, 136, 0.9); }
+    .btn-ghost { background: #fff; color: var(--primary-dark); border: 1.5px solid #99f6e4; }
+    .btn-ghost:hover { background: #f0fdfa; }
+
+    .tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto; border: 1px solid var(--border); background: #fff; color: var(--muted);
+      border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .tab.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 6px 14px -8px rgba(13, 148, 136, 0.9); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .pad { padding: 16px; }
+
+    .hero {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 16px; margin-bottom: 14px;
+      background: linear-gradient(135deg, #0f766e, #0d9488 55%, #14b8a6);
+      color: #fff; border-radius: 18px;
+      box-shadow: 0 16px 34px -20px rgba(13, 148, 136, 0.9);
+    }
+    .hero h2 { margin: 0; font-size: 17px; font-weight: 900; }
+    .hero p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
+    .hero .hero-badge {
+      margin-inline-start: auto; background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 12px;
+      padding: 7px 11px; font-size: 11px; font-weight: 800;
+    }
+
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat { padding: 14px; }
+    .stat .label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .stat .value { font-size: 20px; font-weight: 900; margin-top: 4px; letter-spacing: -0.01em; }
+    .stat .hint { font-size: 10.5px; margin-top: 3px; color: var(--muted); }
+    .stat .hint.up { color: var(--ok); }
+    .stat .hint.warn { color: var(--danger); }
+
+    .grid-2 { display: grid; gap: 12px; }
+    @media (min-width: 760px) { .grid-2 { grid-template-columns: 1.15fr 0.85fr; } }
+
+    .card-head {
+      display: flex; align-items: center; gap: 8px; padding: 14px 16px 0;
+    }
+    .card-head h3 { margin: 0; font-size: 13.5px; font-weight: 900; }
+    .card-head .more { margin-inline-start: auto; font-size: 11px; color: var(--primary-dark); font-weight: 800; background: none; border: none; cursor: pointer; }
+
+    .list { padding: 10px 10px 12px; }
+    .row {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      background: none; border: none; text-align: right; cursor: pointer;
+      padding: 9px 8px; border-radius: 12px;
+    }
+    .row:hover { background: #f8fafc; }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 999px; flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 900; color: #fff;
+      background: linear-gradient(145deg, #2dd4bf, #0f766e);
+    }
+    .row .who { min-width: 0; flex: 1; }
+    .row .who .name { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row .who .meta { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .row .tail { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
+    .appt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 8px; border-radius: 12px; }
+    .appt:hover { background: #f8fafc; }
+    .appt .time {
+      flex: 0 0 auto; font-size: 11px; font-weight: 900; color: var(--primary-dark);
+      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 9px; padding: 5px 8px; direction: ltr;
+    }
+    .appt .body { flex: 1; min-width: 0; }
+    .appt .body .t { font-size: 12.5px; font-weight: 800; }
+    .appt .body .s { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 800; border-radius: 999px; padding: 3px 8px;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .chip.ok { background: var(--ok-soft); color: var(--ok); }
+    .chip.wait { background: var(--amber-soft); color: var(--amber); }
+    .chip.confirm { background: var(--blue-soft); color: var(--blue); }
+    .chip.cancel { background: var(--danger-soft); color: var(--danger); }
+    .chip.neutral { background: #f1f5f9; color: var(--muted); }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; }
+    .search {
+      flex: 1 1 220px; height: 42px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #f8fafc; padding: 0 13px; font-size: 13px; color: var(--ink); outline: none;
+    }
+    .search:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12); }
+
+    .patient-card {
+      display: flex; align-items: center; gap: 11px; width: 100%;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; text-align: right; cursor: pointer;
+    }
+    .patient-card:hover { border-color: #99f6e4; background: #f8fffe; }
+    .patient-card .pc-main { flex: 1; min-width: 0; }
+    .patient-card .pc-name { font-size: 13.5px; font-weight: 900; }
+    .patient-card .pc-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .patient-list { display: grid; gap: 9px; padding: 0 14px 14px; }
+
+    .record-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; }
+    .record-head .avatar { width: 46px; height: 46px; font-size: 14px; }
+    .record-head h2 { margin: 0; font-size: 16px; font-weight: 900; }
+    .record-head p { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); }
+    .record-head select {
+      margin-inline-start: auto; max-width: 100%; height: 38px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: #f8fafc; padding: 0 10px; font-size: 12px; font-weight: 700;
+    }
+
+    .subtabs { display: flex; gap: 5px; overflow-x: auto; padding: 0 14px 12px; scrollbar-width: none; }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtab {
+      flex: 0 0 auto; border: 1px solid var(--border); background: #fff; color: var(--muted);
+      border-radius: 10px; padding: 8px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .subtab.active { background: #f0fdfa; border-color: #5eead4; color: var(--primary-dark); }
+
+    .section { padding: 0 14px 16px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+    .info { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .info .k { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .info .v { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+    .note {
+      margin-top: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      border-radius: 12px; padding: 10px 12px; font-size: 11.5px; line-height: 1.9;
+    }
+
+    .odontogram { display: grid; gap: 10px; }
+    @media (min-width: 620px) { .odontogram { grid-template-columns: 1fr 1fr; } }
+    .quad { border: 1px solid var(--border); border-radius: 14px; padding: 9px 8px 10px; background: #fbfdff; }
+    .quad .quad-label { font-size: 10px; font-weight: 800; color: var(--muted); text-align: center; margin-bottom: 7px; }
+    .teeth { display: flex; justify-content: center; gap: 2px; }
+    .tooth {
+      flex: 1 1 0; max-width: 34px; min-width: 0; border: 1px solid var(--border);
+      background: #fff; border-radius: 8px 8px 10px 10px; padding: 5px 0 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+      transition: transform .08s, box-shadow .12s, border-color .12s;
+    }
+    .tooth:hover { border-color: #5eead4; }
+    .tooth.selected { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.25); }
+    .tooth .td { width: 11px; height: 15px; border-radius: 4px 4px 6px 6px; background: #f8fafc; border: 1px solid #cbd5e1; }
+    .tooth .fdi { font-size: 8.5px; font-weight: 800; color: var(--muted); direction: ltr; }
+    .tooth[data-cond="caries"] .td { background: #fecaca; border-color: #ef4444; }
+    .tooth[data-cond="filled"] .td { background: #bae6fd; border-color: #0284c7; }
+    .tooth[data-cond="crown"] .td { background: #ddd6fe; border-color: #7c3aed; }
+    .tooth[data-cond="rct"] .td { background: #fde68a; border-color: #d97706; }
+    .tooth[data-cond="implant"] .td { background: #99f6e4; border-color: #0f766e; }
+    .tooth[data-cond="missing"] { opacity: 0.62; }
+    .tooth[data-cond="missing"] .td { background: transparent; border-style: dashed; position: relative; }
+    .tooth[data-cond="missing"] .td::after {
+      content: '×'; position: absolute; inset: -4px 0 0; color: #64748b;
+      font-size: 14px; line-height: 20px; text-align: center;
+    }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .legend .item { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; color: var(--muted); font-weight: 700; background: #f8fafc; border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 3px; border: 1px solid rgba(15, 23, 42, 0.15); }
+
+    .tooth-detail {
+      margin-top: 10px; border: 1px solid #99f6e4; background: #f0fdfa; border-radius: 13px; padding: 11px 13px;
+      display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+    }
+    .tooth-detail .td-title { font-size: 12.5px; font-weight: 900; color: var(--primary-dark); }
+    .tooth-detail .td-item { font-size: 11px; color: #115e59; }
+    .tooth-detail .td-item b { font-weight: 900; }
+    .tooth-detail .td-empty { font-size: 11px; color: var(--muted); }
+
+    table.plan { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    table.plan th { text-align: right; font-size: 10px; color: var(--muted); font-weight: 800; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+    table.plan td { padding: 9px 6px; border-bottom: 1px solid #f1f5f9; font-weight: 700; }
+    table.plan tr:last-child td { border-bottom: none; }
+    .money { direction: ltr; text-align: right; font-weight: 800; white-space: nowrap; }
+    .plan-total { display: flex; justify-content: space-between; align-items: center; padding: 10px 6px 2px; font-size: 12px; font-weight: 900; }
+
+    .invoice { display: grid; gap: 10px; }
+    .invoice .inv-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+    .invoice .inv-row span:last-child { direction: ltr; }
+    .bar { height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #14b8a6, #0f766e); }
+    .progress-label { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 5px; }
+
+    .footer {
+      text-align: center; font-size: 10.5px; color: var(--muted); line-height: 2; padding: 18px 10px 6px;
+    }
+    .footer .btn { margin-top: 6px; }
+
+    .toast {
+      position: fixed; inset-inline: 14px; bottom: calc(16px + env(safe-area-inset-bottom));
+      margin: 0 auto; max-width: 420px; background: #0f172a; color: #fff;
+      border-radius: 13px; padding: 11px 14px; font-size: 12px; font-weight: 700; text-align: center;
+      box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.8);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .18s, transform .18s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon">حالت نمایشی (دمو) — داده‌های نمونه، بدون اتصال به سرور</div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 9c-6 0-9 3-14 3-7 0-11 5-11 13 0 8 4 13 6 21 2 7 3 11 6 11 4 0 4-9 6-15 1-4 3-6 7-6s6 2 7 6c2 6 2 15 6 15 3 0 4-4 6-11 2-8 6-13 6-21 0-8-4-13-11-13-5 0-8-3-14-3z" fill="#ffffff"/>
+          <path d="M24 22c3-2 7-2 10-1" stroke="#99f6e4" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+        </svg>
+      </div>
+      <div class="brand">
+        <h1>DentalCare AI</h1>
+        <p>کلینیک دندان‌پزشکی دنتال‌کیر · نمایش نمونه</p>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost" type="button" id="connectBtn">اتصال به سرور</button>
+    </header>
+
+    <nav class="tabs" aria-label="بخش‌های نمایشی">
+      <button class="tab active" type="button" data-view="dashboard">داشبورد</button>
+      <button class="tab" type="button" data-view="patients">بیماران</button>
+      <button class="tab" type="button" data-view="appointments">نوبت‌ها</button>
+      <button class="tab" type="button" data-view="record">پرونده و نمودار دندان</button>
+    </nav>
+
+    <main>
+      <!-- ==================== Dashboard ==================== -->
+      <section id="view-dashboard">
+        <div class="hero">
+          <div>
+            <h2>سلام، مدیر سازمان 👋</h2>
+            <p>دوشنبه ۳۰ آذر ۱۴۰۵ · این صفحه یک نمایش آفلاین از داشبورد واقعی است.</p>
+          </div>
+          <div class="hero-badge">داده‌های نمونه</div>
+        </div>
+
+        <div class="stats">
+          <div class="card stat">
+            <div class="label">بیماران فعال</div>
+            <div class="value">۵</div>
+            <div class="hint up">۲ بیمار جدید در ۳۰ روز</div>
+          </div>
+          <div class="card stat">
+            <div class="label">نوبت‌های امروز</div>
+            <div class="value">۳</div>
+            <div class="hint">۱ در انتظار · ۲ تأییدشده</div>
+          </div>
+          <div class="card stat">
+            <div class="label">دریافتی ۳۰ روز</div>
+            <div class="value">۱۰٬۰۰۰٬۰۰۰</div>
+            <div class="hint">ریال · ۱ فاکتور</div>
+          </div>
+          <div class="card stat">
+            <div class="label">هشدار موجودی</div>
+            <div class="value">۲</div>
+            <div class="hint warn">۱ قلم رو به اتمام</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>آخرین بیماران</h3>
+              <button class="more" type="button" data-goto="patients">همه بیماران ←</button>
+            </div>
+            <div class="list" id="recentPatients"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>نوبت‌های امروز</h3>
+              <button class="more" type="button" data-goto="appointments">همه نوبت‌ها ←</button>
+            </div>
+            <div class="list" id="todayAppointments"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== Patients ==================== -->
+      <section id="view-patients" hidden>
+        <div class="card">
+          <div class="toolbar">
+            <input class="search" id="patientSearch" type="search" placeholder="جست‌وجوی بیمار با نام، موبایل یا کد پرونده…" />
+            <span class="chip neutral" id="patientCount">۵ بیمار</span>
+          </div>
+          <div class="patient-list" id="patientList"></div>
+        </div>
+        <p class="footer">با انتخاب هر بیمار، پروندهٔ نمونه و نمودار دندان او باز می‌شود.</p>
+      </section>
+
+      <!-- ==================== Appointments ==================== -->
+      <section id="view-appointments" hidden>
+        <div class="card">
+          <div class="card-head"><h3>نوبت‌های دوشنبه ۳۰ آذر ۱۴۰۵</h3><span class="chip confirm" style="margin-inline-start:auto">۷ نوبت</span></div>
+          <div class="list" id="appointmentList"></div>
+        </div>
+        <p class="footer">وضعیت‌ها فقط نمایشی هستند؛ در نسخهٔ متصل به سرور، تغییر وضعیت واقعی ثبت می‌شود.</p>
+      </section>
+
+      <!-- ==================== Record ==================== -->
+      <section id="view-record" hidden>
+        <div class="card" style="margin-bottom:12px">
+          <div class="record-head">
+            <div class="avatar" id="recordAvatar">؟</div>
+            <div>
+              <h2 id="recordName">—</h2>
+              <p id="recordMeta">—</p>
+            </div>
+            <select id="patientSelect" aria-label="انتخاب بیمار"></select>
+          </div>
+          <div class="subtabs" id="recordTabs">
+            <button class="subtab active" type="button" data-record-tab="medical">اطلاعات پزشکی</button>
+            <button class="subtab" type="button" data-record-tab="odonto">نمودار دندان</button>
+            <button class="subtab" type="button" data-record-tab="plan">طرح درمان</button>
+            <button class="subtab" type="button" data-record-tab="finance">مالی</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section" id="record-medical" style="padding-top:14px">
+            <div class="info-grid" id="medicalGrid"></div>
+            <div class="note">این پرونده نمونه است. در نسخهٔ متصل به سرور، اطلاعات واقعی بیمار از API خوانده و با نقش‌بندی و ثبت Audit ذخیره می‌شود.</div>
+          </div>
+
+          <div class="section" id="record-odonto" style="padding-top:14px" hidden>
+            <div class="odontogram" id="odontogram"></div>
+            <div class="legend" id="legend"></div>
+            <div class="tooth-detail" id="toothDetail">
+              <span class="td-empty">برای مشاهدهٔ جزئیات، یک دندان را انتخاب کنید.</span>
+            </div>
+          </div>
+
+          <div class="section" id="record-plan" style="padding-top:14px" hidden>
+            <table class="plan">
+              <thead>
+                <tr><th>خدمت</th><th>دندان</th><th>وضعیت</th><th>مبلغ (ریال)</th></tr>
+              </thead>
+              <tbody id="planBody"></tbody>
+            </table>
+            <div class="plan-total"><span>جمع طرح درمان</span><span class="money" id="planTotal">—</span></div>
+            <div class="note" id="planNote"></div>
+          </div>
+
+          <div class="section" id="record-finance" style="padding-top:14px" hidden>
+            <div class="invoice" id="invoiceBox"></div>
+            <div class="note">مبالغ به‌صورت عدد صحیح ریال نگهداری می‌شوند (بدون اعشار).</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      این یک نسخهٔ نمایشی آفلاین از DentalCare AI است؛ داده‌ها نمونه‌اند و ذخیره نمی‌شوند.<br />
+      برای استفادهٔ واقعی، آدرس سرور کلینیک را وارد کنید.
+      <div><button class="btn btn-primary" type="button" id="connectBtn2">اتصال به سرور کلینیک</button></div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------- Sample data (matches the seeded demo clinic) ---------------- */
+
+      var CONDITION_LABELS = {
+        healthy: 'سالم',
+        caries: 'پوسیدگی',
+        filled: 'پرکردگی',
+        crown: 'روکش',
+        rct: 'عصب‌کشی‌شده',
+        implant: 'ایمپلنت',
+        missing: 'کشیده‌شده / غایب',
+      };
+
+      var CONDITION_COLORS = {
+        healthy: '#f8fafc',
+        caries: '#ef4444',
+        filled: '#0284c7',
+        crown: '#7c3aed',
+        rct: '#d97706',
+        implant: '#0f766e',
+        missing: '#94a3b8',
+      };
+
+      var PATIENTS = [
+        {
+          id: 'p1', code: 'P-2026-0001', first: 'زهرا', last: 'احمدی', phone: '09121234567',
+          gender: 'زن', age: 34, birth: '۱۳۷۱/۰۱/۲۲', lastVisit: '۱۴۰۵/۰۹/۲۴',
+          blood: 'O+', allergies: 'ندارد', conditions: 'ندارد', medications: 'ندارد',
+          note: 'حساسیت به لیدوکائین ندارد؛ کنترل هر ۶ ماه توصیه شد.',
+          emergency: 'همسر — ۰۹۱۲۹۹۸۸۷۷۶', dentition: 'permanent',
+          teeth: { 13: 'filled', 24: 'caries', 36: 'rct' },
+          plan: [
+            { service: 'ترمیم کامپوزیت دندان', tooth: '۱۳', status: 'انجام‌شده', price: 6000000 },
+            { service: 'ترمیم کامپوزیت دندان', tooth: '۲۴', status: 'در انتظار', price: 6000000 },
+          ],
+          invoice: { number: 'INV-2026-0001', total: 6000000, paid: 6000000, items: 2 },
+        },
+        {
+          id: 'p2', code: 'P-2026-0002', first: 'امیر', last: 'حسینی', phone: '09122233445',
+          gender: 'مرد', age: 38, birth: '۱۳۶۷/۰۷/۰۱', lastVisit: '۱۴۰۵/۰۹/۲۵',
+          blood: 'A+', allergies: 'ندارد', conditions: 'فشار خون کنترل‌شده', medications: 'لوزارتان ۲۵ میلی‌گرم',
+          note: 'قبل از جراحی، فشار خون کنترل شود.',
+          emergency: 'همسر — ۰۹۱۲۱۱۱۲۲۳۳', dentition: 'permanent',
+          teeth: { 16: 'crown', 26: 'filled', 46: 'missing' },
+          plan: [
+            { service: 'روکش زیرکونیا', tooth: '۱۶', status: 'انجام‌شده', price: 25000000 },
+            { service: 'ترمیم کامپوزیت دندان', tooth: '۲۶', status: 'انجام‌شده', price: 6000000 },
+          ],
+          invoice: { number: 'INV-2026-0002', total: 31000000, paid: 20000000, items: 2 },
+        },
+        {
+          id: 'p3', code: 'P-2026-0003', first: 'فاطمه', last: 'موسوی', phone: '09123344556',
+          gender: 'زن', age: 10, birth: '۱۳۹۴/۱۰/۱۵', lastVisit: '۱۴۰۵/۰۹/۲۶',
+          blood: 'B+', allergies: 'ندارد', conditions: 'ندارد', medications: 'ندارد',
+          note: 'دندان‌های شیری در حال افتادن؛ معاینهٔ ارتودنسی در ویزیت بعدی.',
+          emergency: 'مادر — ۰۹۱۲۳۳۴۴۵۵۶', dentition: 'primary',
+          teeth: { 54: 'caries', 64: 'filled', 75: 'missing' },
+          plan: [
+            { service: 'ترمیم کامپوزیت دندان شیری', tooth: '۵۴', status: 'در انتظار', price: 4500000 },
+          ],
+          invoice: { number: '—', total: 0, paid: 0, items: 0 },
+        },
+        {
+          id: 'p4', code: 'P-2026-0004', first: 'حسین', last: 'جعفری', phone: '09124455667',
+          gender: 'مرد', age: 47, birth: '۱۳۵۸/۱۰/۰۹', lastVisit: '۱۴۰۵/۰۹/۲۸',
+          blood: 'O-', allergies: 'پنی‌سیلین', conditions: 'دیابت نوع ۲', medications: 'متفورمین ۵۰۰ میلی‌گرم',
+          note: 'کنترل قند قبل از عصب‌کشی؛ پروفیلاکسی آنتی‌بیوتیکی طبق نظر پزشک.',
+          emergency: 'همسر — ۰۹۱۲۹۹۸۸۷۷۶', dentition: 'permanent',
+          teeth: { 16: 'caries', 26: 'filled', 36: 'crown', 37: 'rct', 46: 'missing', 47: 'implant' },
+          plan: [
+            { service: 'ترمیم کامپوزیت دندان', tooth: '۱۳', status: 'تأییدشده', price: 6000000 },
+            { service: 'ترمیم کامپوزیت دندان', tooth: '۲۴', status: 'تأییدشده', price: 6000000 },
+            { service: 'عصب‌کشی دندان', tooth: '۳۶', status: 'انجام‌شده', price: 15000000 },
+            { service: 'روکش زیرکونیا', tooth: '۳۶', status: 'پیشنهاد', price: 19000000 },
+          ],
+          invoice: { number: 'INV-2026-0004', total: 6000000, paid: 2000000, items: 2 },
+        },
+        {
+          id: 'p5', code: 'P-2026-0005', first: 'نرگس', last: 'شریفی', phone: '09125566778',
+          gender: 'زن', age: 25, birth: '۱۳۸۰/۰۳/۲۷', lastVisit: '۱۴۰۵/۰۹/۲۷',
+          blood: 'AB+', allergies: 'ندارد', conditions: 'ندارد', medications: 'ندارد',
+          note: 'درخواست جرم‌گیری و مشاورهٔ زیبایی.',
+          emergency: 'پدر — ۰۹۱۲۵۵۶۶۷۷۸', dentition: 'permanent',
+          teeth: { 11: 'filled', 21: 'filled' },
+          plan: [
+            { service: 'جرم‌گیری (پروفیلاکسی)', tooth: '—', status: 'انجام‌شده', price: 3500000 },
+          ],
+          invoice: { number: 'INV-2026-0005', total: 3500000, paid: 3500000, items: 1 },
+        },
+      ];
+
+      var APPOINTMENTS = [
+        { time: '۰۹:۰۰', patient: 'زهرا احمدی', service: 'معاینه و مشاوره', doctor: 'دکتر سارا محمدی', status: 'done' },
+        { time: '۱۰:۰۰', patient: 'امیر حسینی', service: 'ترمیم کامپوزیت دندان', doctor: 'دکتر رضا کریمی', status: 'done' },
+        { time: '۱۱:۳۰', patient: 'حسین جعفری', service: 'عصب‌کشی دندان', doctor: 'دکتر رضا کریمی', status: 'wait' },
+        { time: '۱۲:۳۰', patient: 'فاطمه موسوی', service: 'جرم‌گیری (پروفیلاکسی)', doctor: 'دکتر سارا محمدی', status: 'confirm' },
+        { time: '۱۴:۰۰', patient: 'نرگس شریفی', service: 'معاینه و مشاوره', doctor: 'دکتر سارا محمدی', status: 'confirm' },
+        { time: '۱۵:۰۰', patient: 'زهرا احمدی', service: 'کنترل ترمیم', doctor: 'دکتر رضا کریمی', status: 'confirm' },
+        { time: '۱۶:۳۰', patient: 'امیر حسینی', service: 'تحویل روکش', doctor: 'دکتر رضا کریمی', status: 'wait' },
+      ];
+
+      var STATUS_META = {
+        done: { label: 'انجام‌شده', cls: 'ok' },
+        wait: { label: 'در انتظار', cls: 'wait' },
+        confirm: { label: 'تأییدشده', cls: 'confirm' },
+        cancel: { label: 'لغو‌شده', cls: 'cancel' },
+      };
+
+      /* ---------------- Dental numbering (same logic as the web app) ---------------- */
+
+      var PERMANENT_NAMES = {
+        1: 'پیشین مرکزی', 2: 'پیشین جانبی', 3: 'نیش', 4: 'آسیاب اول کوچک', 5: 'آسیاب دوم کوچک',
+        6: 'آسیاب اول', 7: 'آسیاب دوم', 8: 'آسیاب سوم',
+      };
+      var PRIMARY_NAMES = {
+        1: 'پیشین مرکزی شیری', 2: 'پیشین جانبی شیری', 3: 'نیش شیری', 4: 'آسیاب اول شیری', 5: 'آسیاب دوم شیری',
+      };
+
+      function toothName(tooth) {
+        var q = Math.floor(tooth / 10);
+        var pos = tooth % 10;
+        return (q >= 5 ? PRIMARY_NAMES : PERMANENT_NAMES)[pos] || 'دندان';
+      }
+
+      function universalNumber(tooth) {
+        var q = Math.floor(tooth / 10);
+        var pos = tooth % 10;
+        if (q <= 4) {
+          if (q === 1) return String(9 - pos);
+          if (q === 2) return String(8 + pos);
+          if (q === 3) return String(25 - pos);
+          return String(24 + pos);
+        }
+        var idx = 0;
+        if (q === 5) idx = 5 - pos;
+        else if (q === 6) idx = 4 + pos;
+        else if (q === 7) idx = 15 - pos;
+        else idx = 14 + pos;
+        return 'ABCDEFGHIJKLMNOPQRST'[idx] || '';
+      }
+
+      var PRIMARY_PALMER = ['A', 'B', 'C', 'D', 'E'];
+      var PALMER_CHAR = { br: '┘', bl: '└', tl: '┌', tr: '┐' };
+
+      function palmerText(tooth) {
+        var q = Math.floor(tooth / 10);
+        var pos = tooth % 10;
+        var text = q >= 5 ? PRIMARY_PALMER[pos - 1] || '' : String(pos);
+        var base = ((q - 1) % 4) + 1;
+        if (base === 1) return text + PALMER_CHAR.br;
+        if (base === 2) return PALMER_CHAR.bl + text;
+        if (base === 3) return PALMER_CHAR.tl + text;
+        return text + PALMER_CHAR.tr;
+      }
+
+      /* ---------------- Helpers ---------------- */
+
+      function fa(n) {
+        return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+      }
+
+      function money(n) {
+        return fa(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'));
+      }
+
+      function initials(p) {
+        return (p.first.charAt(0) + p.last.charAt(0));
+      }
+
+      function $(id) { return document.getElementById(id); }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+      }
+
+      /* ---------------- Navigation ---------------- */
+
+      function showView(name) {
+        ['dashboard', 'patients', 'appointments', 'record'].forEach(function (v) {
+          $('view-' + v).hidden = v !== name;
+        });
+        document.querySelectorAll('.tab').forEach(function (t) {
+          t.classList.toggle('active', t.getAttribute('data-view') === name);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var view = tab.getAttribute('data-view');
+          if (view === 'record' && !currentPatient) selectPatient(PATIENTS[0].id, false);
+          showView(view);
+        });
+      });
+
+      document.querySelectorAll('[data-goto]').forEach(function (btn) {
+        btn.addEventListener('click', function () { showView(btn.getAttribute('data-goto')); });
+      });
+
+      /* ---------------- Dashboard ---------------- */
+
+      function renderRecentPatients() {
+        var box = $('recentPatients');
+        box.innerHTML = '';
+        PATIENTS.slice().reverse().forEach(function (p) {
+          var row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'row';
+          row.innerHTML =
+            '<span class="avatar">' + initials(p) + '</span>' +
+            '<span class="who"><span class="name">' + p.first + ' ' + p.last + '</span>' +
+            '<span class="meta">' + p.code + ' · ' + p.phone + '</span></span>' +
+            '<span class="tail">' + p.lastVisit + '</span>';
+          row.addEventListener('click', function () { selectPatient(p.id, true); });
+          box.appendChild(row);
+        });
+      }
+
+      function renderTodayAppointments() {
+        var box = $('todayAppointments');
+        box.innerHTML = '';
+        APPOINTMENTS.slice(0, 4).forEach(function (a) {
+          var meta = STATUS_META[a.status];
+          var div = document.createElement('div');
+          div.className = 'appt';
+          div.innerHTML =
+            '<span class="time">' + a.time + '</span>' +
+            '<span class="body"><span class="t">' + a.patient + '</span>' +
+            '<span class="s">' + a.service + ' · ' + a.doctor + '</span></span>' +
+            '<span class="chip ' + meta.cls + '">' + meta.label + '</span>';
+          box.appendChild(div);
+        });
+      }
+
+      /* ---------------- Patients ---------------- */
+
+      function renderPatientList(filter) {
+        var q = (filter || '').trim();
+        var list = PATIENTS.filter(function (p) {
+          if (!q) return true;
+          var hay = (p.first + ' ' + p.last + ' ' + p.code + ' ' + p.phone).toLowerCase();
+          return hay.indexOf(q.toLowerCase()) !== -1;
+        });
+        $('patientCount').textContent = fa(list.length) + ' بیمار';
+        var box = $('patientList');
+        box.innerHTML = '';
+        if (!list.length) {
+          box.innerHTML = '<p style="text-align:center;color:#64748b;font-size:12px;padding:18px 0">بیماری با این مشخصات پیدا نشد.</p>';
+          return;
+        }
+        list.forEach(function (p) {
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'patient-card';
+          card.innerHTML =
+            '<span class="avatar">' + initials(p) + '</span>' +
+            '<span class="pc-main"><span class="pc-name">' + p.first + ' ' + p.last + '</span>' +
+            '<span class="pc-meta">' + p.code + ' · ' + p.phone + ' · ' + p.gender + ' · ' + fa(p.age) + ' ساله</span></span>' +
+            '<span class="chip neutral">' + p.lastVisit + '</span>';
+          card.addEventListener('click', function () { selectPatient(p.id, true); });
+          box.appendChild(card);
+        });
+      }
+
+      $('patientSearch').addEventListener('input', function (e) {
+        renderPatientList(e.target.value);
+      });
+
+      /* ---------------- Appointments ---------------- */
+
+      function renderAppointments() {
+        var box = $('appointmentList');
+        box.innerHTML = '';
+        APPOINTMENTS.forEach(function (a) {
+          var meta = STATUS_META[a.status];
+          var div = document.createElement('div');
+          div.className = 'appt';
+          div.innerHTML =
+            '<span class="time">' + a.time + '</span>' +
+            '<span class="body"><span class="t">' + a.patient + '</span>' +
+            '<span class="s">' + a.service + ' · ' + a.doctor + '</span></span>' +
+            '<span class="chip ' + meta.cls + '">' + meta.label + '</span>';
+          box.appendChild(div);
+        });
+      }
+
+      /* ---------------- Record ---------------- */
+
+      var currentPatient = null;
+      var currentTooth = null;
+      var recordTab = 'medical';
+
+      function selectPatient(id, goRecord) {
+        currentPatient = PATIENTS.filter(function (p) { return p.id === id; })[0] || PATIENTS[0];
+        currentTooth = null;
+        renderRecord();
+        $('patientSelect').value = currentPatient.id;
+        if (goRecord) showView('record');
+      }
+
+      function renderRecord() {
+        var p = currentPatient;
+        $('recordAvatar').textContent = initials(p);
+        $('recordName').textContent = p.first + ' ' + p.last;
+        $('recordMeta').textContent = p.code + ' · ' + p.phone + ' · ' + p.gender + ' · ' + fa(p.age) + ' ساله';
+
+        var sel = $('patientSelect');
+        if (!sel.options.length) {
+          PATIENTS.forEach(function (pt) {
+            var opt = document.createElement('option');
+            opt.value = pt.id;
+            opt.textContent = pt.first + ' ' + pt.last + ' (' + pt.code + ')';
+            sel.appendChild(opt);
+          });
+        }
+        sel.value = p.id;
+
+        $('medicalGrid').innerHTML = [
+          ['گروه خونی', p.blood],
+          ['تاریخ تولد', p.birth],
+          ['آخرین ویزیت', p.lastVisit],
+          ['حساسیت دارویی', p.allergies],
+          ['بیماری زمینه‌ای', p.conditions],
+          ['داروهای مصرفی', p.medications],
+          ['تماس اضطراری', p.emergency],
+        ].map(function (row) {
+          return '<div class="info"><div class="k">' + row[0] + '</div><div class="v">' + row[1] + '</div></div>';
+        }).join('') + '<div class="info" style="grid-column:1/-1"><div class="k">یادداشت پزشکی</div><div class="v" style="font-weight:600;line-height:1.9">' + p.note + '</div></div>';
+
+        renderOdontogram();
+        renderPlan();
+        renderInvoice();
+      }
+
+      function quadrantTeeth(quadrant) {
+        var out = [];
+        for (var i = 1; i <= 8; i++) out.push(quadrant * 10 + i);
+        return quadrant === 1 || quadrant === 4 ? out.reverse() : out;
+      }
+
+      function renderOdontogram() {
+        var p = currentPatient;
+        var primary = p.dentition === 'primary';
+        var quads = primary
+          ? [
+              { q: 5, label: 'فک بالا — راست بیمار (شیری)' },
+              { q: 6, label: 'فک بالا — چپ بیمار (شیری)' },
+              { q: 8, label: 'فک پایین — راست بیمار (شیری)' },
+              { q: 7, label: 'فک پایین — چپ بیمار (شیری)' },
+            ]
+          : [
+              { q: 1, label: 'فک بالا — راست بیمار (UR)' },
+              { q: 2, label: 'فک بالا — چپ بیمار (UL)' },
+              { q: 4, label: 'فک پایین — راست بیمار (LR)' },
+              { q: 3, label: 'فک پایین — چپ بیمار (LL)' },
+            ];
+
+        var box = $('odontogram');
+        box.innerHTML = '';
+        quads.forEach(function (qd) {
+          var div = document.createElement('div');
+          div.className = 'quad';
+          var label = document.createElement('div');
+          label.className = 'quad-label';
+          label.textContent = qd.label;
+          div.appendChild(label);
+          var row = document.createElement('div');
+          row.className = 'teeth';
+          quadrantTeeth(qd.q).forEach(function (tooth) {
+            var cond = p.teeth[tooth] || 'healthy';
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tooth' + (currentTooth === tooth ? ' selected' : '');
+            btn.setAttribute('data-cond', cond);
+            btn.setAttribute('data-tooth', String(tooth));
+            btn.title = toothName(tooth) + ' — ' + CONDITION_LABELS[cond];
+            btn.innerHTML = '<span class="td"></span><span class="fdi">' + tooth + '</span>';
+            btn.addEventListener('click', function () {
+              currentTooth = tooth;
+              document.querySelectorAll('.tooth.selected').forEach(function (el) { el.classList.remove('selected'); });
+              btn.classList.add('selected');
+              renderToothDetail(tooth, cond);
+            });
+            row.appendChild(btn);
+          });
+          div.appendChild(row);
+          box.appendChild(div);
+        });
+
+        var legend = $('legend');
+        legend.innerHTML = Object.keys(CONDITION_LABELS).map(function (key) {
+          return '<span class="item"><span class="dot" style="background:' + CONDITION_COLORS[key] + '"></span>' + CONDITION_LABELS[key] + '</span>';
+        }).join('');
+
+        if (currentTooth && p.teeth[currentTooth]) {
+          renderToothDetail(currentTooth, p.teeth[currentTooth]);
+        } else {
+          $('toothDetail').innerHTML = '<span class="td-empty">برای مشاهدهٔ جزئیات، یک دندان را انتخاب کنید. (شماره‌گذاری FDI روی هر دندان)</span>';
+        }
+      }
+
+      function renderToothDetail(tooth, cond) {
+        var surfaces = cond === 'caries' || cond === 'filled' ? 'سطح اکلوزال' : '—';
+        $('toothDetail').innerHTML =
+          '<span class="td-title">' + toothName(tooth) + '</span>' +
+          '<span class="td-item">FDI: <b>' + tooth + '</b></span>' +
+          '<span class="td-item">Universal: <b>' + universalNumber(tooth) + '</b></span>' +
+          '<span class="td-item">Palmer: <b style="font-size:14px">' + palmerText(tooth) + '</b></span>' +
+          '<span class="td-item">وضعیت: <b>' + CONDITION_LABELS[cond] + '</b></span>' +
+          (surfaces !== '—' ? '<span class="td-item">سطح: <b>' + surfaces + '</b></span>' : '') +
+          '<span class="td-item" style="color:#64748b">حالت دمو — قابل ویرایش نیست</span>';
+      }
+
+      function renderPlan() {
+        var p = currentPatient;
+        var body = $('planBody');
+        var total = 0;
+        body.innerHTML = '';
+        if (!p.plan.length) {
+          body.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#64748b;font-size:12px;padding:18px 0">طرح درمان فعالی ثبت نشده است.</td></tr>';
+        } else {
+          p.plan.forEach(function (item) {
+            total += item.price;
+            var tr = document.createElement('tr');
+            var cls = item.status === 'انجام‌شده' ? 'ok' : item.status === 'در انتظار' ? 'wait' : item.status === 'پیشنهاد' ? 'neutral' : 'confirm';
+            tr.innerHTML =
+              '<td>' + item.service + '</td>' +
+              '<td>' + item.tooth + '</td>' +
+              '<td><span class="chip ' + cls + '">' + item.status + '</span></td>' +
+              '<td class="money">' + money(item.price) + '</td>';
+            body.appendChild(tr);
+          });
+        }
+        $('planTotal').textContent = money(total);
+        $('planNote').textContent = 'جمع مبالغ به ریال و بدون اعشار است. وضعیت‌های «انجام‌شده»، «در انتظار» و «پیشنهاد» در نسخهٔ واقعی قابل تغییرند.';
+      }
+
+      function renderInvoice() {
+        var inv = currentPatient.invoice;
+        var box = $('invoiceBox');
+        var remaining = inv.total - inv.paid;
+        var pct = inv.total ? Math.round((inv.paid / inv.total) * 100) : 0;
+        box.innerHTML =
+          '<div class="inv-row"><span>شماره فاکتور</span><span>' + inv.number + '</span></div>' +
+          '<div class="inv-row"><span>مبلغ کل</span><span>' + money(inv.total) + ' ریال</span></div>' +
+          '<div class="inv-row"><span>پرداخت‌شده</span><span>' + money(inv.paid) + ' ریال</span></div>' +
+          '<div class="inv-row"><span>مانده</span><span style="color:' + (remaining > 0 ? '#dc2626' : '#059669') + '">' + money(remaining) + ' ریال</span></div>' +
+          '<div><div class="bar"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="progress-label"><span>' + fa(pct) + '٪ تسویه‌شده</span><span>' + fa(inv.items) + ' قلم خدمت</span></div></div>';
+      }
+
+      $('patientSelect').addEventListener('change', function (e) { selectPatient(e.target.value, false); });
+
+      document.querySelectorAll('.subtab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          recordTab = tab.getAttribute('data-record-tab');
+          document.querySelectorAll('.subtab').forEach(function (t) { t.classList.toggle('active', t === tab); });
+          ['medical', 'odonto', 'plan', 'finance'].forEach(function (name) {
+            $('record-' + name).hidden = name !== recordTab;
+          });
+        });
+      });
+
+      /* ---------------- Server connection ---------------- */
+
+      function goToServer() {
+        window.location.href = 'index.html';
+      }
+      $('connectBtn').addEventListener('click', goToServer);
+      $('connectBtn2').addEventListener('click', goToServer);
+
+      /* ---------------- Init ---------------- */
+
+      renderRecentPatients();
+      renderTodayAppointments();
+      renderPatientList('');
+      renderAppointments();
+      selectPatient(PATIENTS[0].id, false);
+      showView('dashboard');
+    })();
+  </script>
+</body>
+</html>
